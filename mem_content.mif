@@ -1,0 +1,22 @@
+WIDTH=8;
+DEPTH=256;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	0    :   C6;   -- LDAB IMM
+	1    :   03;   -- B = 3
+	2    :   86;   -- LDAA IMM
+	3    :   07;   -- A = 7
+	4    :   1F;   -- CMP
+	5    :   2E;   -- JB EXT: salta si A < B → 0x000A
+	6    :   00;   -- dir alta
+	7    :   0A;   -- dir baja
+	8    :   86;   -- LDAA IMM (no entró al if)
+	9    :   0A;   -- A = 10
+	10   :   86;   -- LDAA IMM ← destino de JB (entró al if)
+	11   :   14;   -- A = 20
+	12   :	A1;   -- DECA
+	[13..FF] :   00;
+END;
